@@ -295,7 +295,15 @@ function PrivateBooking() {
     rsv: rsv
   }), /*#__PURE__*/React.createElement("div", {
     className: "lsl-sched"
-  }, /*#__PURE__*/React.createElement("div", {
+  }, noOpenDates && !(rsv && rsv.state === 'ok') && /*#__PURE__*/React.createElement("div", {
+    className: "lsl-sched__notice",
+    role: "status"
+  }, /*#__PURE__*/React.createElement("i", {
+    "data-lucide": "calendar-x"
+  }), /*#__PURE__*/React.createElement("p", null, "Coach Gio currently has no availability for private lessons listed. Feel free to ", /*#__PURE__*/React.createElement("button", {
+    className: "lsl-linkbtn",
+    onClick: () => setReqTrainOpen(true)
+  }, /*#__PURE__*/React.createElement("strong", null, /*#__PURE__*/React.createElement("em", null, "request training"))), " (use the button/form) if interested.")), /*#__PURE__*/React.createElement("div", {
     className: "lsl-sched__col"
   }, /*#__PURE__*/React.createElement("div", {
     className: "lsl-sched__head",
@@ -351,12 +359,7 @@ function PrivateBooking() {
       textTransform: 'none',
       letterSpacing: 0
     }
-  }, "(", zone, ")")), !date ? noOpenDates && !(rsv && rsv.state === 'ok') ? /*#__PURE__*/React.createElement("div", {
-    className: "lsl-sched__ph"
-  }, /*#__PURE__*/React.createElement("span", null, "Coach Gio currently has no availability for private lessons listed. Feel free to ", /*#__PURE__*/React.createElement("button", {
-    className: "lsl-linkbtn",
-    onClick: () => setReqTrainOpen(true)
-  }, /*#__PURE__*/React.createElement("strong", null, /*#__PURE__*/React.createElement("em", null, "request training"))), " (use the button/form) if interested.")) : /*#__PURE__*/React.createElement("div", {
+  }, "(", zone, ")")), !date ? /*#__PURE__*/React.createElement("div", {
     className: "lsl-sched__ph"
   }, "Pick a highlighted date to see open times.") : daySlots.length === 0 ? /*#__PURE__*/React.createElement("p", {
     className: "lsl-body lsl-body--sm",

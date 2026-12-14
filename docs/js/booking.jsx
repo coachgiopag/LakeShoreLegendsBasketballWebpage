@@ -157,6 +157,12 @@ function PrivateBooking() {
         <ReservationNotice rsv={rsv} />
 
         <div className="lsl-sched">
+          {noOpenDates && !(rsv && rsv.state === 'ok') && (
+            <div className="lsl-sched__notice" role="status">
+              <i data-lucide="calendar-x"></i>
+              <p>Coach Gio currently has no availability for private lessons listed. Feel free to <button className="lsl-linkbtn" onClick={() => setReqTrainOpen(true)}><strong><em>request training</em></strong></button> (use the button/form) if interested.</p>
+            </div>
+          )}
           <div className="lsl-sched__col">
             <div className="lsl-sched__head" style={{ textAlign: 'center' }}>Select a Date</div>
             {locs.length > 0 && (
@@ -184,9 +190,7 @@ function PrivateBooking() {
           <div className="lsl-sched__col lsl-sched__col--border">
             <div className="lsl-sched__head">Available Times <span style={{ fontWeight: 400, color: 'var(--fg3)', textTransform: 'none', letterSpacing: 0 }}>({zone})</span></div>
             {!date
-              ? (noOpenDates && !(rsv && rsv.state === 'ok')
-                ? <div className="lsl-sched__ph"><span>Coach Gio currently has no availability for private lessons listed. Feel free to <button className="lsl-linkbtn" onClick={() => setReqTrainOpen(true)}><strong><em>request training</em></strong></button> (use the button/form) if interested.</span></div>
-                : <div className="lsl-sched__ph">Pick a highlighted date to see open times.</div>)
+              ? <div className="lsl-sched__ph">Pick a highlighted date to see open times.</div>
               : daySlots.length === 0
                 ? <p className="lsl-body lsl-body--sm" style={{ color: 'var(--fg3)' }}>No open times on this day.</p>
                 : Object.keys(byLoc).map((lid) => (
