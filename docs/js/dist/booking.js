@@ -300,10 +300,16 @@ function PrivateBooking() {
     role: "status"
   }, /*#__PURE__*/React.createElement("i", {
     "data-lucide": "calendar-x"
-  }), /*#__PURE__*/React.createElement("p", null, "Coach Gio currently has no availability for private lessons listed.", /*#__PURE__*/React.createElement("br", null), "Feel free to ", /*#__PURE__*/React.createElement("button", {
-    className: "lsl-linkbtn",
+  }), /*#__PURE__*/React.createElement("p", {
+    className: "lsl-sched__notice-head"
+  }, "Nothing open at the moment, but we may be able to make it work."), /*#__PURE__*/React.createElement("p", null, "Request training and let Coach Gio know what you\u2019re looking for."), /*#__PURE__*/React.createElement("p", {
+    className: "lsl-sched__notice-sub"
+  }, "We\u2019ll reach out within 1\u20132 business days if a spot opens up."), /*#__PURE__*/React.createElement("button", {
+    className: "lsl-btn lsl-btn--primary",
     onClick: () => setReqTrainOpen(true)
-  }, /*#__PURE__*/React.createElement("strong", null, /*#__PURE__*/React.createElement("em", null, "request training"))), " if interested.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("i", {
+    "data-lucide": "mail"
+  }), " Request Training")), /*#__PURE__*/React.createElement("div", {
     className: "lsl-sched__col"
   }, /*#__PURE__*/React.createElement("div", {
     className: "lsl-sched__head",
