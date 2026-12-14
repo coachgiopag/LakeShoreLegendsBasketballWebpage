@@ -303,7 +303,7 @@ function PrivateBooking() {
   }), /*#__PURE__*/React.createElement("p", null, "Coach Gio currently has no availability for private lessons listed.", /*#__PURE__*/React.createElement("br", null), "Feel free to ", /*#__PURE__*/React.createElement("button", {
     className: "lsl-linkbtn",
     onClick: () => setReqTrainOpen(true)
-  }, /*#__PURE__*/React.createElement("strong", null, /*#__PURE__*/React.createElement("em", null, "request training"))), " (use the button/form) if interested.")), /*#__PURE__*/React.createElement("div", {
+  }, /*#__PURE__*/React.createElement("strong", null, /*#__PURE__*/React.createElement("em", null, "request training"))), " if interested.")), /*#__PURE__*/React.createElement("div", {
     className: "lsl-sched__col"
   }, /*#__PURE__*/React.createElement("div", {
     className: "lsl-sched__head",

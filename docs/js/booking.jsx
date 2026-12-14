@@ -160,7 +160,7 @@ function PrivateBooking() {
           {noOpenDates && !(rsv && rsv.state === 'ok') && (
             <div className="lsl-sched__notice" role="status">
               <i data-lucide="calendar-x"></i>
-              <p>Coach Gio currently has no availability for private lessons listed.<br />Feel free to <button className="lsl-linkbtn" onClick={() => setReqTrainOpen(true)}><strong><em>request training</em></strong></button> (use the button/form) if interested.</p>
+              <p>Coach Gio currently has no availability for private lessons listed.<br />Feel free to <button className="lsl-linkbtn" onClick={() => setReqTrainOpen(true)}><strong><em>request training</em></strong></button> if interested.</p>
             </div>
           )}
           <div className="lsl-sched__col">
