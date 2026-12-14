@@ -162,7 +162,7 @@ function PrivateBooking() {
               <i data-lucide="calendar-x"></i>
               <p className="lsl-sched__notice-head">Nothing open at the moment, but we may be able to make it work.</p>
               <p>Request training and let Coach Gio know what you&rsquo;re looking for.</p>
-              <p className="lsl-sched__notice-sub">We&rsquo;ll reach out within 1&ndash;2 business days if a spot opens up.</p>
+              <p className="lsl-sched__notice-sub">We&rsquo;ll reply within 1&ndash;2 business days.</p>
               <button className="lsl-btn lsl-btn--primary" onClick={() => setReqTrainOpen(true)}><i data-lucide="mail"></i> Request Training</button>
             </div>
           )}

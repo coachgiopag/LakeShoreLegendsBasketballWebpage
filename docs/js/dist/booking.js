@@ -304,7 +304,7 @@ function PrivateBooking() {
     className: "lsl-sched__notice-head"
   }, "Nothing open at the moment, but we may be able to make it work."), /*#__PURE__*/React.createElement("p", null, "Request training and let Coach Gio know what you\u2019re looking for."), /*#__PURE__*/React.createElement("p", {
     className: "lsl-sched__notice-sub"
-  }, "We\u2019ll reach out within 1\u20132 business days if a spot opens up."), /*#__PURE__*/React.createElement("button", {
+  }, "We\u2019ll reply within 1\u20132 business days."), /*#__PURE__*/React.createElement("button", {
     className: "lsl-btn lsl-btn--primary",
     onClick: () => setReqTrainOpen(true)
   }, /*#__PURE__*/React.createElement("i", {
