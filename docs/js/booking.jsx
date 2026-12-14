@@ -147,12 +147,6 @@ function PrivateBooking() {
 
         {window.LSL_API_NAME === 'staging' && <p className="lsl-bknote" style={{ maxWidth: 560, margin: '0 auto 16px' }}><i data-lucide="flask-conical"></i><span><strong>Test mode:</strong> bookings here go to the test server and use Stripe test payments.</span></p>}
         {!loaded && !loadErr && !window.LSL_PRERENDER && <p className="lsl-body lsl-body--sm" style={{ textAlign: 'center', color: 'var(--fg3)' }} role="status">Loading availability…</p>}
-        {noOpenDates && !(rsv && rsv.state === 'ok') && (
-          <div className="lsl-bknote" role="status" style={{ maxWidth: 560, margin: '0 auto 20px' }}>
-            <i data-lucide="info"></i>
-            <span>Coach Gio currently has no availability for private lessons listed. Feel free to <button className="lsl-linkbtn" onClick={() => setReqTrainOpen(true)}><strong><em>request training</em></strong></button> (use the button/form) if interested.</span>
-          </div>
-        )}
         {loadErr && (
           <div className="lsl-bknote" role="alert" style={{ maxWidth: 560, margin: '0 auto 20px' }}>
             <i data-lucide="alert-triangle"></i>
@@ -190,7 +184,9 @@ function PrivateBooking() {
           <div className="lsl-sched__col lsl-sched__col--border">
             <div className="lsl-sched__head">Available Times <span style={{ fontWeight: 400, color: 'var(--fg3)', textTransform: 'none', letterSpacing: 0 }}>({zone})</span></div>
             {!date
-              ? <div className="lsl-sched__ph">Pick a highlighted date to see open times.</div>
+              ? (noOpenDates && !(rsv && rsv.state === 'ok')
+                ? <div className="lsl-sched__ph"><span>Coach Gio currently has no availability for private lessons listed. Feel free to <button className="lsl-linkbtn" onClick={() => setReqTrainOpen(true)}><strong><em>request training</em></strong></button> (use the button/form) if interested.</span></div>
+                : <div className="lsl-sched__ph">Pick a highlighted date to see open times.</div>)
               : daySlots.length === 0
                 ? <p className="lsl-body lsl-body--sm" style={{ color: 'var(--fg3)' }}>No open times on this day.</p>
                 : Object.keys(byLoc).map((lid) => (

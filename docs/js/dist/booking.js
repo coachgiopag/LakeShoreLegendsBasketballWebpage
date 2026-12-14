@@ -279,19 +279,7 @@ function PrivateBooking() {
       color: 'var(--fg3)'
     },
     role: "status"
-  }, "Loading availability\u2026"), noOpenDates && !(rsv && rsv.state === 'ok') && /*#__PURE__*/React.createElement("div", {
-    className: "lsl-bknote",
-    role: "status",
-    style: {
-      maxWidth: 560,
-      margin: '0 auto 20px'
-    }
-  }, /*#__PURE__*/React.createElement("i", {
-    "data-lucide": "info"
-  }), /*#__PURE__*/React.createElement("span", null, "Coach Gio currently has no availability for private lessons listed. Feel free to ", /*#__PURE__*/React.createElement("button", {
-    className: "lsl-linkbtn",
-    onClick: () => setReqTrainOpen(true)
-  }, /*#__PURE__*/React.createElement("strong", null, /*#__PURE__*/React.createElement("em", null, "request training"))), " (use the button/form) if interested.")), loadErr && /*#__PURE__*/React.createElement("div", {
+  }, "Loading availability\u2026"), loadErr && /*#__PURE__*/React.createElement("div", {
     className: "lsl-bknote",
     role: "alert",
     style: {
@@ -363,7 +351,12 @@ function PrivateBooking() {
       textTransform: 'none',
       letterSpacing: 0
     }
-  }, "(", zone, ")")), !date ? /*#__PURE__*/React.createElement("div", {
+  }, "(", zone, ")")), !date ? noOpenDates && !(rsv && rsv.state === 'ok') ? /*#__PURE__*/React.createElement("div", {
+    className: "lsl-sched__ph"
+  }, /*#__PURE__*/React.createElement("span", null, "Coach Gio currently has no availability for private lessons listed. Feel free to ", /*#__PURE__*/React.createElement("button", {
+    className: "lsl-linkbtn",
+    onClick: () => setReqTrainOpen(true)
+  }, /*#__PURE__*/React.createElement("strong", null, /*#__PURE__*/React.createElement("em", null, "request training"))), " (use the button/form) if interested.")) : /*#__PURE__*/React.createElement("div", {
     className: "lsl-sched__ph"
   }, "Pick a highlighted date to see open times.") : daySlots.length === 0 ? /*#__PURE__*/React.createElement("p", {
     className: "lsl-body lsl-body--sm",
