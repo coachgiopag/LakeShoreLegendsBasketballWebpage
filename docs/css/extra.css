@@ -314,7 +314,9 @@ a.lsl-btn { line-height: 1; }
 .lsl-sched__notice { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 24px 28px; background: var(--orange-100); border-bottom: 1px solid var(--line-soft); color: var(--legend-navy); }
 .lsl-sched__notice > i { width: 28px; height: 28px; color: var(--legend-orange); }
 .lsl-sched__notice p { margin: 0; max-width: 680px; font-size: clamp(15px, 1.9vw, 17px); font-weight: 500; line-height: 1.55; }
-.lsl-sched__notice .lsl-sched__notice-head { font-family: var(--font-display); font-size: clamp(19px, 2.6vw, 24px); font-weight: 800; line-height: 1.3; }
+.lsl-sched__notice .lsl-sched__notice-head { max-width: none; font-family: var(--font-display); font-size: clamp(19px, 2.6vw, 24px); font-weight: 800; line-height: 1.3; }
+.lsl-sched__notice .lsl-sched__notice-head { text-wrap: balance; }
+@media (max-width: 560px) { .lsl-sched__notice .lsl-sched__notice-head { font-size: 18px; } }
 .lsl-sched__notice .lsl-sched__notice-sub { font-size: clamp(13.5px, 1.7vw, 15px); color: var(--fg2); }
 .lsl-sched__notice .lsl-btn { margin-top: 10px; }
 

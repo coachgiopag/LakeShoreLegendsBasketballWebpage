@@ -300,7 +300,7 @@ function PrivateBooking() {
     role: "status"
   }, /*#__PURE__*/React.createElement("i", {
     "data-lucide": "calendar-x"
-  }), /*#__PURE__*/React.createElement("p", {
+  }), /*#__PURE__*/React.createElement(FitHeadline, {
     className: "lsl-sched__notice-head"
   }, "Nothing open at the moment, but we may be able to make it work."), /*#__PURE__*/React.createElement("p", null, "Request training and let Coach Gio know what you\u2019re looking for."), /*#__PURE__*/React.createElement("p", {
     className: "lsl-sched__notice-sub"
@@ -475,6 +475,46 @@ function PrivateBooking() {
   }), reqTrainOpen && /*#__PURE__*/React.createElement(TrainingRequestForm, {
     onClose: () => setReqTrainOpen(false)
   }));
+}
+/* One-line headline: shrinks (never below minPx) to fit the width; if it still would not fit, it wraps normally. */
+function FitHeadline({
+  children,
+  className,
+  maxPx = 24,
+  minPx = 15
+}) {
+  const ref = React.useRef(null);
+  useEffectBk(() => {
+    const el = ref.current,
+      box = el && el.parentElement;
+    if (!el || !box) return undefined;
+    const fit = () => {
+      const cs = getComputedStyle(box);
+      const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      el.style.whiteSpace = 'nowrap';
+      el.style.fontSize = maxPx + 'px';
+      const need = el.scrollWidth;
+      if (need <= avail) return;
+      const size = Math.floor(maxPx * avail / need * 10) / 10;
+      if (size >= minPx) el.style.fontSize = size + 'px';else {
+        el.style.whiteSpace = '';
+        el.style.fontSize = '';
+      }
+    };
+    fit();
+    const ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
+    if (ro) ro.observe(box);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit);
+    return () => {
+      if (ro) ro.disconnect();
+      window.removeEventListener('resize', fit);
+    };
+  }, []);
+  return /*#__PURE__*/React.createElement("p", {
+    ref: ref,
+    className: className
+  }, children);
 }
 function ReservationNotice(_ref2) {
   var rsv = _ref2.rsv;

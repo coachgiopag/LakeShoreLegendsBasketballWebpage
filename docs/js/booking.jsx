@@ -160,7 +160,7 @@ function PrivateBooking() {
           {noOpenDates && !(rsv && rsv.state === 'ok') && (
             <div className="lsl-sched__notice" role="status">
               <i data-lucide="calendar-x"></i>
-              <p className="lsl-sched__notice-head">Nothing open at the moment, but we may be able to make it work.</p>
+              <FitHeadline className="lsl-sched__notice-head">Nothing open at the moment, but we may be able to make it work.</FitHeadline>
               <p>Request training and let Coach Gio know what you&rsquo;re looking for.</p>
               <p className="lsl-sched__notice-sub">We&rsquo;ll reply within 1&ndash;2 business days.</p>
               <button className="lsl-btn lsl-btn--primary" onClick={() => setReqTrainOpen(true)}><i data-lucide="mail"></i> Request Training</button>
@@ -284,6 +284,32 @@ function PrivateBooking() {
       {reqTrainOpen && <TrainingRequestForm onClose={() => setReqTrainOpen(false)} />}
     </section>
   );
+}
+
+/* One-line headline: shrinks (never below minPx) to fit the width; if it still would not fit, it wraps normally. */
+function FitHeadline({ children, className, maxPx = 24, minPx = 15 }) {
+  const ref = React.useRef(null);
+  useEffectBk(() => {
+    const el = ref.current, box = el && el.parentElement;
+    if (!el || !box) return undefined;
+    const fit = () => {
+      const cs = getComputedStyle(box);
+      const avail = box.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      el.style.whiteSpace = 'nowrap'; el.style.fontSize = maxPx + 'px';
+      const need = el.scrollWidth;
+      if (need <= avail) return;
+      const size = Math.floor((maxPx * avail / need) * 10) / 10;
+      if (size >= minPx) el.style.fontSize = size + 'px';
+      else { el.style.whiteSpace = ''; el.style.fontSize = ''; }
+    };
+    fit();
+    const ro = window.ResizeObserver ? new ResizeObserver(fit) : null;
+    if (ro) ro.observe(box);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(fit);
+    window.addEventListener('resize', fit);
+    return () => { if (ro) ro.disconnect(); window.removeEventListener('resize', fit); };
+  }, []);
+  return <p ref={ref} className={className}>{children}</p>;
 }
 
 function ReservationNotice({ rsv }) {
