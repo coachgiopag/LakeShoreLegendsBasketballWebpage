@@ -129,6 +129,8 @@ function PrivateBooking() {
   var types = LSL.getTypes();
   var loaded = LSL.isLoaded();
   var loadErr = LSL.loadError();
+  // Nothing bookable right now (reserved, booked and past times don't count).
+  var noOpenDates = loaded && !loadErr && !allSlots.some(s => s.status === 'open');
 
   // Coach-reserved time (private link): preselect it once, then limit session types to what the coach allowed.
   var rsv = LSL.getReservation();
@@ -277,7 +279,19 @@ function PrivateBooking() {
       color: 'var(--fg3)'
     },
     role: "status"
-  }, "Loading availability\u2026"), loadErr && /*#__PURE__*/React.createElement("div", {
+  }, "Loading availability\u2026"), noOpenDates && !(rsv && rsv.state === 'ok') && /*#__PURE__*/React.createElement("div", {
+    className: "lsl-bknote",
+    role: "status",
+    style: {
+      maxWidth: 560,
+      margin: '0 auto 20px'
+    }
+  }, /*#__PURE__*/React.createElement("i", {
+    "data-lucide": "info"
+  }), /*#__PURE__*/React.createElement("span", null, "Coach Gio currently has no availability for private lessons listed. Feel free to ", /*#__PURE__*/React.createElement("button", {
+    className: "lsl-linkbtn",
+    onClick: () => setReqTrainOpen(true)
+  }, /*#__PURE__*/React.createElement("strong", null, /*#__PURE__*/React.createElement("em", null, "request training"))), " (use the button/form) if interested.")), loadErr && /*#__PURE__*/React.createElement("div", {
     className: "lsl-bknote",
     role: "alert",
     style: {
